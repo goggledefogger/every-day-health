@@ -6,10 +6,10 @@
     - [x] Configure Authentication
     - [x] Create Basic Layout (Shell, Navigation)
 - [ ] Phase 2: Core Check-in Flow
-    - [ ] Implement Chat Interface
-    - [ ] Build Scribe Agent (Extraction Logic)
-    - [ ] Implement Save/Confirm UI
-    - [ ] Store Data
+    - [x] Implement Chat Interface
+    - [x] Build Scribe Agent (Extraction Logic)
+    - [x] Implement Save/Confirm UI
+    - [/] Store Data
 - [ ] Phase 3: Dashboard
     - [ ] Build Dashboard View
     - [ ] Implement Charts

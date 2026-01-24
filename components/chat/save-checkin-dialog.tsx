@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Loader2, Save, CheckCircle } from 'lucide-react';
 import { ExtractedData } from '@/lib/schemas';
 import { extractHealthData } from '@/app/actions/scribe';
+import { saveCheckIn } from '@/app/actions/entry';
 
 interface SaveCheckInProps {
     messages: { role: string; content: string }[];
@@ -39,12 +40,20 @@ export default function SaveCheckIn({ messages, onSave }: SaveCheckInProps) {
     };
 
     const handleConfirm = async () => {
+        if (!data) return;
         setStep('saving');
-        // TODO: Call server action to save to Supabase
-        await new Promise(resolve => setTimeout(resolve, 1000)); // Simulating save
-        onSave(); // Reset chat
-        setIsOpen(false);
-        setStep('idle');
+
+        try {
+            await saveCheckIn(data);
+            onSave(); // Reset chat
+            setIsOpen(false);
+            setStep('idle');
+        } catch (error) {
+            console.error("Failed to save check-in:", error);
+            // In a real app we'd show a toast here
+            alert("Failed to save check-in. Please try again.");
+            setStep('confirming');
+        }
     };
 
     return (
