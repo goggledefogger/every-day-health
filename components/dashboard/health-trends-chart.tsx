@@ -107,5 +107,3 @@ export default function HealthTrendsChart({ data }: HealthTrendsChartProps) {
         </Card>
     );
 }
-    );
-}

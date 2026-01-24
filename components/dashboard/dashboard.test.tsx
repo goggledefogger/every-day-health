@@ -26,7 +26,7 @@ describe('Dashboard Components', () => {
         it('renders chart title when data exists', () => {
             const data = [{ date: 'Jan 01', sleep_quality: 5, energy_level: 4, overall_pain: 1 }]
             render(<HealthTrendsChart data={data} />)
-            expect(screen.getByText(/Health Trends/i)).toBeDefined()
+            expect(screen.getByText(/Longitudinal Trends/i)).toBeDefined()
         })
     })
 

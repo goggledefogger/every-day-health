@@ -23,7 +23,11 @@
 - [x] Phase 4: Voice Input
     - [x] Implement Voice-to-Text (`hooks/use-speech-recognition.ts`)
     - [x] Add Mic Button to ChatInterface
-- [ ] Phase 5: Polish
-    - [/] Safety Triggers
-    - [ ] Design Polish
+- [x] Phase 5: Polish
+    - [x] Safety Triggers
+    - [x] Design Polish
     - [x] Replace Alerts with Toasts (UX)
+- [ ] Phase 6: Case Timeline & Advanced Insights
+    - [ ] Create 'Episode' concept in DB (grouping entries)
+    - [ ] Build Clinician Export (Basic PDF/HTML)
+    - [ ] Implement Change Detection (e.g. "Better sleep since Monday")

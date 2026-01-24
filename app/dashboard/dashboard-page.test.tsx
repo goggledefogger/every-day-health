@@ -50,7 +50,8 @@ describe('DashboardPage Integration', () => {
             recentEntries: [
                 { id: '1', created_at: new Date().toISOString(), ai_summary: 'Feeling good' }
             ],
-            averages: { sleep: 5, energy: 4, pain: 1 }
+            averages: { sleep: 5, energy: 4, pain: 1 },
+            insights: { sleepDelta: 0.5, energyDelta: -0.2 }
         }
             ; (dashboardActions.getDashboardData as any).mockResolvedValue(mockData)
 
@@ -58,7 +59,7 @@ describe('DashboardPage Integration', () => {
         render(page)
 
         expect(screen.getByText(/Health Dashboard/i)).toBeDefined()
-        expect(screen.getByText(/Health Trends/i)).toBeDefined()
+        expect(screen.getByText(/Longitudinal Trends/i)).toBeDefined()
         expect(screen.getByText(/Feeling good/i)).toBeDefined()
     })
 })

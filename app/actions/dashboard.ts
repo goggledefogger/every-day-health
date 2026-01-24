@@ -4,22 +4,17 @@ import { createClient } from '@/utils/supabase/server';
 import { addDays, format, subDays } from 'date-fns';
 
 export interface DashboardData {
-    metrics: {
-        date: string;
-        sleep_quality: number | null;
-        energy_level: number | null;
-        overall_pain: number | null;
-    }[];
-    recentEntries: {
-        id: string;
-        created_at: string;
-        ai_summary: string | null;
-    }[];
+    metrics: any[];
+    recentEntries: any[];
     averages: {
         sleep: number;
         pain: number;
         energy: number;
     };
+    insights: {
+        sleepDelta: number;
+        energyDelta: number;
+    }
 }
 
 export async function getDashboardData(days = 7): Promise<DashboardData> {
@@ -92,9 +87,35 @@ export async function getDashboardData(days = 7): Promise<DashboardData> {
         energy: countEnergy > 0 ? Number((totalEnergy / countEnergy).toFixed(1)) : 0,
     };
 
+    // Advanced Insights: Calculate Trends (Delta)
+    // Compare most recent 3 entries vs previous 4
+    const sorted = [...metrics].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    const recent = sorted.slice(0, 3);
+    const previous = sorted.slice(3, 7);
+
+    const getAvg = (arr: any[], key: string) => {
+        const vals = arr.map(a => a[key]).filter(v => v != null);
+        return vals.length > 0 ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+    };
+
+    const trends = {
+        sleep: {
+            current: getAvg(recent, 'sleep_quality'),
+            prev: getAvg(previous, 'sleep_quality')
+        },
+        energy: {
+            current: getAvg(recent, 'energy_level'),
+            prev: getAvg(previous, 'energy_level')
+        }
+    };
+
     return {
         metrics,
         recentEntries: entriesData || [],
-        averages
+        averages,
+        insights: {
+            sleepDelta: (trends.sleep.current && trends.sleep.prev) ? Number((trends.sleep.current - trends.sleep.prev).toFixed(1)) : 0,
+            energyDelta: (trends.energy.current && trends.energy.prev) ? Number((trends.energy.current - trends.energy.prev).toFixed(1)) : 0,
+        }
     };
 }
