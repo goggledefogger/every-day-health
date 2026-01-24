@@ -29,6 +29,11 @@ export const ExtractionSchema = z.object({
     symptoms: z.array(SymptomEventSchema),
     treatments: z.array(TreatmentEventSchema),
     ai_summary: z.string().describe('Short summary of the check-in'),
+    episode_suggestion: z.object({
+        type: z.enum(['new', 'link', 'none']).describe('Whether this belongs to a new episode, an existing one, or none'),
+        name: z.string().optional().describe('Suggested title for the episode/case'),
+        reason: z.string().optional().describe('Why this belongs to this episode'),
+    }).nullable().optional(),
     confidence_score: z.number().min(0).max(1).describe('Confidence in extraction'),
 });
 

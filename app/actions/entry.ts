@@ -4,7 +4,7 @@ import { createClient } from '@/utils/supabase/server';
 import { ExtractedData } from '@/lib/schemas';
 import { revalidatePath } from 'next/cache';
 
-export async function saveCheckIn(data: ExtractedData) {
+export async function saveCheckIn(data: ExtractedData, episodeId?: string, episodeName?: string) {
     const supabase = await createClient();
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -13,14 +13,34 @@ export async function saveCheckIn(data: ExtractedData) {
         throw new Error('Unauthorized');
     }
 
+    let finalEpisodeId = episodeId;
+
+    // Create new episode if name is provided
+    if (!finalEpisodeId && episodeName) {
+        const { data: episode, error: epError } = await supabase
+            .from('health_episodes')
+            .insert({
+                user_id: user.id,
+                name: episodeName,
+                status: 'active'
+            })
+            .select()
+            .single();
+
+        if (epError) {
+            console.error('Error creating episode:', epError);
+        } else {
+            finalEpisodeId = episode.id;
+        }
+    }
+
     // 1. Insert Entry
     const { data: entry, error: entryError } = await supabase
         .from('entries')
         .insert({
             user_id: user.id,
             ai_summary: data.ai_summary,
-            // We could store raw text here if we had it passed down, 
-            // but for now we'll just store the summary and structured data
+            episode_id: finalEpisodeId
         })
         .select()
         .single();
