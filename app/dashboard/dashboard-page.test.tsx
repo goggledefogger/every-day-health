@@ -58,8 +58,8 @@ describe('DashboardPage Integration', () => {
         const page = await DashboardPage()
         render(page)
 
-        expect(screen.getByText(/Health Dashboard/i)).toBeDefined()
-        expect(screen.getByText(/Longitudinal Trends/i)).toBeDefined()
+        expect(screen.getByTestId('dashboard-title')).toBeDefined()
+        expect(screen.getByTestId('trends-chart-title')).toBeDefined()
         expect(screen.getByText(/Feeling good/i)).toBeDefined()
     })
 })

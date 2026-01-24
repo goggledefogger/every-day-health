@@ -31,7 +31,7 @@ export default async function DashboardPage() {
                         <ArrowLeft className="w-5 h-5" />
                     </Link>
                     <div>
-                        <h1 className="text-xl font-bold tracking-tight">Health Dashboard</h1>
+                        <h1 className="text-xl font-bold tracking-tight" data-testid="dashboard-title">Health Dashboard</h1>
                         <p className="text-[10px] uppercase font-bold tracking-widest text-neutral-500">Analytics • Last 7 Days</p>
                     </div>
                 </div>

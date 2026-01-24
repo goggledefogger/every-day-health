@@ -32,7 +32,7 @@ export default function RecentEntries({ entries }: RecentEntriesProps) {
                 <div className="absolute left-6 top-0 bottom-0 w-px bg-emerald-500/10 dark:bg-emerald-400/5 -z-10"></div>
 
                 {entries.map((entry, idx) => (
-                    <Card key={entry.id} className="glass dark:glass-dark rounded-2xl overflow-hidden border-none shadow-sm hover:shadow-md transition-all group active:scale-[0.98]">
+                    <Card key={entry.id} className="glass dark:glass-dark rounded-2xl overflow-hidden border-none shadow-sm hover:shadow-md transition-all group active:scale-[0.98]" data-testid="recent-entry-item">
                         <CardContent className="p-4 relative">
                             <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500/20 group-hover:bg-emerald-500/50 transition-all"></div>
                             <div className="flex justify-between items-start mb-2">

@@ -26,7 +26,7 @@ describe('Dashboard Components', () => {
         it('renders chart title when data exists', () => {
             const data = [{ date: 'Jan 01', sleep_quality: 5, energy_level: 4, overall_pain: 1 }]
             render(<HealthTrendsChart data={data} />)
-            expect(screen.getByText(/Longitudinal Trends/i)).toBeDefined()
+            expect(screen.getByTestId('trends-chart-title')).toBeDefined()
         })
     })
 
@@ -34,9 +34,9 @@ describe('Dashboard Components', () => {
         it('renders averages correctly', () => {
             const averages = { sleep: 4.5, pain: 1.2, energy: 3.8 }
             render(<StatCards averages={averages} />)
-            expect(screen.getByText('4.5')).toBeDefined()
-            expect(screen.getByText('1.2')).toBeDefined()
-            expect(screen.getByText('3.8')).toBeDefined()
+            expect(screen.getByTestId('stat-value-sleep').textContent).toBe('4.5')
+            expect(screen.getByTestId('stat-value-pain').textContent).toBe('1.2')
+            expect(screen.getByTestId('stat-value-energy').textContent).toBe('3.8')
         })
     })
 

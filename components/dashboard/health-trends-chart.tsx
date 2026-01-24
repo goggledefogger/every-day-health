@@ -24,7 +24,7 @@ export default function HealthTrendsChart({ data }: HealthTrendsChartProps) {
     return (
         <Card className="glass dark:glass-dark border-neutral-500/10 overflow-hidden">
             <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-bold uppercase tracking-widest text-neutral-500">Longitudinal Trends</CardTitle>
+                <CardTitle className="text-sm font-bold uppercase tracking-widest text-neutral-500" data-testid="trends-chart-title">Longitudinal Trends</CardTitle>
             </CardHeader>
             <CardContent>
                 <div className="h-[280px] w-full">
