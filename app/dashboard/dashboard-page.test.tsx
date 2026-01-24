@@ -14,6 +14,15 @@ vi.mock('next/link', () => ({
     default: ({ children, href }: any) => <a href={href}>{children}</a>
 }))
 
+// Mock Recharts ResponsiveContainer to avoid dimension warnings in tests
+vi.mock('recharts', async (importOriginal) => {
+    const original = await importOriginal<typeof import('recharts')>();
+    return {
+        ...original,
+        ResponsiveContainer: ({ children }: any) => <div style={{ width: '100%', height: '100%' }}>{children}</div>,
+    };
+});
+
 describe('DashboardPage Integration', () => {
 
     beforeEach(() => {
