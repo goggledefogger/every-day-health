@@ -23,6 +23,11 @@ export async function extractHealthData(conversationHistory: { role: string; con
         })),
     ] as any;
 
+    if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+        console.error("SERVER: GOOGLE_GENERATIVE_AI_API_KEY is missing from environment variables.");
+        throw new Error("API Key Configuration Error");
+    }
+
     const { object } = await generateObject({
         model: google('gemini-2.5-flash'),
         schema: ExtractionSchema,

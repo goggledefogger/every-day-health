@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
@@ -51,7 +52,7 @@ export default function SaveCheckIn({ messages, onSave }: SaveCheckInProps) {
         } catch (error) {
             console.error("Failed to save check-in:", error);
             // In a real app we'd show a toast here
-            alert("Failed to save check-in. Please try again.");
+            toast.error("Failed to save check-in. Please try again.");
             setStep('confirming');
         }
     };

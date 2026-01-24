@@ -5,6 +5,11 @@ import { streamText } from 'ai';
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
+    if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+        console.error("SERVER: GOOGLE_GENERATIVE_AI_API_KEY is missing in chat route.");
+        return new Response("API Key Missing", { status: 500 });
+    }
+
     const { messages } = await req.json();
 
     const result = streamText({

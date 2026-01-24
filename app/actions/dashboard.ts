@@ -24,6 +24,7 @@ export interface DashboardData {
 
 export async function getDashboardData(days = 7): Promise<DashboardData> {
     const supabase = await createClient();
+    console.log("SERVER: getDashboardData starting. GOOGLE_KEY exists:", !!process.env.GOOGLE_GENERATIVE_AI_API_KEY);
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) throw new Error('Unauthorized');
@@ -34,14 +35,19 @@ export async function getDashboardData(days = 7): Promise<DashboardData> {
     // We select specific fields. 
     const { data: metricsData, error: metricsError } = await supabase
         .from('daily_metrics')
-        .select('date, sleep_quality, energy_level, overall_pain, entries(created_at)')
+        .select('date, sleep_quality, energy_level, overall_pain')
         .eq('user_id', user.id)
         .gte('date', startDate)
         .order('date', { ascending: true });
 
     if (metricsError) {
-        console.error('Error fetching metrics:', metricsError);
-        throw new Error('Failed to fetch dashboard data');
+        console.error('SERVER: Daily Metrics Fetch Error:', {
+            message: metricsError.message,
+            details: metricsError.details,
+            hint: metricsError.hint,
+            code: metricsError.code
+        });
+        throw metricsError;
     }
 
     // 2. Fetch Recent Entries for Timeline
@@ -62,7 +68,8 @@ export async function getDashboardData(days = 7): Promise<DashboardData> {
     let totalPain = 0, countPain = 0;
     let totalEnergy = 0, countEnergy = 0;
 
-    const metrics = (metricsData || []).map(m => {
+    const metrics = Array.isArray(metricsData) ? metricsData.map(m => {
+        if (!m || !m.date) return null;
         if (m.sleep_quality) { totalSleep += m.sleep_quality; countSleep++; }
         if (m.overall_pain) { totalPain += m.overall_pain; countPain++; }
         if (m.energy_level) { totalEnergy += m.energy_level; countEnergy++; }
@@ -73,7 +80,7 @@ export async function getDashboardData(days = 7): Promise<DashboardData> {
             energy_level: m.energy_level,
             overall_pain: m.overall_pain
         };
-    });
+    }).filter(Boolean) as any[] : [];
 
     const averages = {
         sleep: countSleep > 0 ? Number((totalSleep / countSleep).toFixed(1)) : 0,

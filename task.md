@@ -12,16 +12,18 @@
     - [x] Store Data
     - [x] Add Automated Tests
     - [x] Fix accessibility (aria-label)
-- [/] Phase 3: Dashboard
+- [x] Phase 3: Dashboard
     - [x] Setup: Install recharts & Create Route
     - [x] Data Fetching: `getDashboardData` server action
     - [x] Components: Health Trends Chart
     - [x] Components: Stat Cards
     - [x] Components: Recent Entries Timeline
     - [x] Integration: Navigation & Empty States
-    - [/] Verification: Automated & Manual Tests (UI Flows)
-- [ ] Phase 4: Voice Input
-    - [ ] Implement Voice-to-Text
+    - [x] Verification: Automated & Manual Tests (UI Flows)
+- [x] Phase 4: Voice Input
+    - [x] Implement Voice-to-Text (`hooks/use-speech-recognition.ts`)
+    - [x] Add Mic Button to ChatInterface
 - [ ] Phase 5: Polish
     - [ ] Safety Triggers
     - [ ] Design Polish
+    - [x] Replace Alerts with Toasts (UX)

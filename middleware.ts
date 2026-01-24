@@ -2,7 +2,21 @@ import { type NextRequest } from 'next/server'
 import { updateSession } from '@/utils/supabase/middleware'
 
 export async function middleware(request: NextRequest) {
-    return await updateSession(request)
+    const { supabase, response } = await updateSession(request)
+
+    const { data: { user } } = await supabase.auth.getUser()
+
+    // Redirect to login if not authenticated and trying to access protected routes
+    if (!user && (request.nextUrl.pathname === '/' || request.nextUrl.pathname.startsWith('/dashboard'))) {
+        return NextResponse.redirect(new URL('/login', request.url))
+    }
+
+    // Redirect to home if authenticated and trying to access login
+    if (user && request.nextUrl.pathname === '/login') {
+        return NextResponse.redirect(new URL('/', request.url))
+    }
+
+    return response
 }
 
 export const config = {

@@ -22,6 +22,12 @@ vi.mock('@/components/ui/dialog', () => ({
     DialogFooter: ({ children }: any) => <div>{children}</div>,
 }))
 
+// Mock sonner
+const { mockToast } = vi.hoisted(() => {
+    return { mockToast: { error: vi.fn() } }
+})
+vi.mock('sonner', () => ({ toast: mockToast }))
+
 describe('SaveCheckIn', () => {
     const mockOnSave = vi.fn()
     const mockMessages = [
@@ -107,8 +113,8 @@ describe('SaveCheckIn', () => {
             ; (scribeActions.extractHealthData as any).mockResolvedValue(mockData)
             ; (entryActions.saveCheckIn as any).mockRejectedValue(new Error("DB Error"))
 
-        // Mock alert
-        const alertMock = vi.spyOn(window, 'alert').mockImplementation(() => { })
+        // Mock console.error to keep output clean
+        const consoleErrorMock = vi.spyOn(console, 'error').mockImplementation(() => { })
 
         render(<SaveCheckIn messages={mockMessages} onSave={mockOnSave} />)
 
@@ -119,9 +125,11 @@ describe('SaveCheckIn', () => {
         // Click Save
         fireEvent.click(screen.getByText(/Save to Log/i))
 
-        // Verify alert called
+        // Verify toast called
         await waitFor(() => {
-            expect(alertMock).toHaveBeenCalledWith(expect.stringContaining("Failed to save"))
+            expect(mockToast.error).toHaveBeenCalledWith(expect.stringContaining("Failed to save"))
         })
+
+        consoleErrorMock.mockRestore()
     })
 })

@@ -1,8 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useChat } from '@ai-sdk/react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
@@ -12,6 +11,8 @@ import { Send, Activity } from 'lucide-react';
 
 import SaveCheckIn from './save-checkin-dialog';
 import VoiceInput from './voice-input';
+import { signOut } from '@/app/actions/auth';
+import { LogOut } from 'lucide-react';
 
 export default function ChatInterface() {
     const [messages, setMessages] = useState<any[]>([]);
@@ -87,11 +88,18 @@ export default function ChatInterface() {
                     </div>
                 </div>
 
-                {messages.length > 1 && (
-                    <div className="animate-in fade-in zoom-in duration-300">
-                        <SaveCheckIn messages={messages} onSave={handleSaveComplete} />
-                    </div>
-                )}
+                <div className="flex items-center gap-2">
+                    {messages.length > 1 && (
+                        <div className="animate-in fade-in zoom-in duration-300">
+                            <SaveCheckIn messages={messages} onSave={handleSaveComplete} />
+                        </div>
+                    )}
+                    <form action={signOut}>
+                        <Button variant="ghost" size="icon" className="rounded-full text-neutral-500 hover:text-red-600" title="Sign Out">
+                            <LogOut className="w-4 h-4" />
+                        </Button>
+                    </form>
+                </div>
             </header>
 
             {/* Messages */}
