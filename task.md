@@ -27,7 +27,12 @@
     - [x] Safety Triggers
     - [x] Design Polish
     - [x] Replace Alerts with Toasts (UX)
-- [ ] Phase 6: Case Timeline & Advanced Insights
-    - [ ] Create 'Episode' concept in DB (grouping entries)
-    - [ ] Build Clinician Export (Basic PDF/HTML)
-    - [ ] Implement Change Detection (e.g. "Better sleep since Monday")
+- [x] Phase 6: Case Timeline & Advanced Insights
+    - [x] Create 'Episode' concept in DB (grouping entries)
+    - [x] Build Clinician Export (Basic PDF/HTML)
+    - [x] Implement Change Detection (e.g. "Better sleep since Monday")
+- [/] Phase 7: Lifecycle & Persona Verification
+    - [ ] Implement Contextual Scribe Memory (Carry-forward)
+    - [ ] Create Lifecycle Simulation Tests (Maintainer & Detective)
+    - [ ] Add Tone Snapshot Testing (Subdued Assistant)
+    - [ ] Implement Data Reset/Seed Utilities for QA

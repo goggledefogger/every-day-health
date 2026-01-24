@@ -13,6 +13,20 @@ vi.mock('@ai-sdk/google', () => ({
     google: vi.fn()
 }))
 
+vi.mock('@/utils/supabase/server', () => ({
+    createClient: vi.fn(() => ({
+        auth: {
+            getUser: vi.fn(() => Promise.resolve({ data: { user: { id: 'test-user' } } }))
+        },
+        from: vi.fn(() => ({
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockReturnThis(),
+            order: vi.fn().mockReturnThis(),
+            limit: vi.fn().mockResolvedValue({ data: [], error: null })
+        }))
+    }))
+}))
+
 describe('extractHealthData', () => {
     const originalEnv = process.env
 
