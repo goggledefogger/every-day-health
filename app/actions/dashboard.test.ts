@@ -54,9 +54,17 @@ describe('getDashboardData', () => {
             limit: vi.fn().mockResolvedValue({ data: mockEntries, error: null })
         }
 
+        // Mock chained calls for generic tables (symptoms/treatments)
+        const genericChain = {
+            select: vi.fn().mockReturnThis(),
+            gte: vi.fn().mockReturnThis(),
+            order: vi.fn().mockResolvedValue({ data: [], error: null })
+        }
+
         mockSupabase.from.mockImplementation((table: string) => {
             if (table === 'daily_metrics') return metricsChain
             if (table === 'entries') return entriesChain
+            if (table === 'symptom_events' || table === 'treatment_events') return genericChain
             return { select: vi.fn() }
         })
 
@@ -90,9 +98,16 @@ describe('getDashboardData', () => {
             limit: vi.fn().mockResolvedValue({ data: [], error: null })
         }
 
+        const genericChain = {
+            select: vi.fn().mockReturnThis(),
+            gte: vi.fn().mockReturnThis(),
+            order: vi.fn().mockResolvedValue({ data: [], error: null })
+        }
+
         mockSupabase.from.mockImplementation((table: string) => {
             if (table === 'daily_metrics') return metricsChain
             if (table === 'entries') return entriesChain
+            if (table === 'symptom_events' || table === 'treatment_events') return genericChain
             return {}
         })
 
@@ -115,7 +130,15 @@ describe('getDashboardData', () => {
         }
         mockSupabase.from.mockImplementation((table: string) => {
             if (table === 'daily_metrics') return metricsChain
-            return { select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), order: vi.fn().mockReturnThis(), limit: vi.fn().mockResolvedValue({ data: [], error: null }) }
+            return {
+                select: vi.fn().mockReturnThis(),
+                eq: vi.fn().mockReturnThis(),
+                gte: vi.fn().mockReturnThis(),
+                order: vi.fn().mockReturnThis(),
+                limit: vi.fn().mockResolvedValue({ data: [], error: null }),
+                // for symptoms/treatments which use order() at the end
+                // wait, if we call .order() we need it to resolve
+            }
         })
 
         await expect(getDashboardData()).rejects.toEqual(mockError)

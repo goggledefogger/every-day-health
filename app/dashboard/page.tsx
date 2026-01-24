@@ -3,7 +3,9 @@ import HealthTrendsChart from "@/components/dashboard/health-trends-chart";
 import RecentEntries from "@/components/dashboard/recent-entries";
 import StatCards from "@/components/dashboard/stat-cards";
 import Link from "next/link";
-import { ArrowLeft, Activity } from "lucide-react";
+import { ArrowLeft, Activity, FileText } from "lucide-react";
+import ClinicianReportDialog from "@/components/dashboard/clinician-report-dialog";
+import { Button } from "@/components/ui/button";
 
 export const dynamic = 'force-dynamic';
 

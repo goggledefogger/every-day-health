@@ -14,7 +14,9 @@ export interface DashboardData {
     insights: {
         sleepDelta: number;
         energyDelta: number;
-    }
+    };
+    symptoms: any[];
+    treatments: any[];
 }
 
 export async function getDashboardData(days = 7): Promise<DashboardData> {
@@ -109,10 +111,24 @@ export async function getDashboardData(days = 7): Promise<DashboardData> {
         }
     };
 
+    const { data: symptoms, error: sympError } = await supabase
+        .from('symptom_events')
+        .select('*')
+        .gte('created_at', startDate)
+        .order('created_at', { ascending: false });
+
+    const { data: treatments, error: treatError } = await supabase
+        .from('treatment_events')
+        .select('*')
+        .gte('created_at', startDate)
+        .order('created_at', { ascending: false });
+
     return {
         metrics,
         recentEntries: entriesData || [],
         averages,
+        symptoms: symptoms || [],
+        treatments: treatments || [],
         insights: {
             sleepDelta: (trends.sleep.current && trends.sleep.prev) ? Number((trends.sleep.current - trends.sleep.prev).toFixed(1)) : 0,
             energyDelta: (trends.energy.current && trends.energy.prev) ? Number((trends.energy.current - trends.energy.prev).toFixed(1)) : 0,
