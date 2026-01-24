@@ -1,0 +1,21 @@
+# Task List: Everyday Health MVP - Phase 1
+
+- [x] Phase 1: Foundation & Setup
+    - [x] Initialize Next.js project (TypeScript, Tailwind, Shadcn/UI)
+    - [x] Create Database Schema (Supabase)
+    - [x] Configure Authentication
+    - [x] Create Basic Layout (Shell, Navigation)
+- [ ] Phase 2: Core Check-in Flow
+    - [ ] Implement Chat Interface
+    - [ ] Build Scribe Agent (Extraction Logic)
+    - [ ] Implement Save/Confirm UI
+    - [ ] Store Data
+- [ ] Phase 3: Dashboard
+    - [ ] Build Dashboard View
+    - [ ] Implement Charts
+    - [ ] Create Timeline Feed
+- [ ] Phase 4: Voice Input
+    - [ ] Implement Voice-to-Text
+- [ ] Phase 5: Polish
+    - [ ] Safety Triggers
+    - [ ] Design Polish

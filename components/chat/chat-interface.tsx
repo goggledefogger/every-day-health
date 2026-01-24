@@ -1,0 +1,83 @@
+'use client';
+
+import { useChat } from 'ai/react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card } from '@/components/ui/card';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Send, Activity } from 'lucide-react';
+
+export default function ChatInterface() {
+    const { messages, input, handleInputChange, handleSubmit, status } = useChat();
+
+    return (
+        <div className="flex flex-col h-screen max-w-md mx-auto bg-neutral-50 dark:bg-neutral-950">
+            {/* Header */}
+            <header className="flex items-center p-4 border-b bg-white dark:bg-neutral-900 z-10">
+                <div className="p-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-full mr-3">
+                    <Activity className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                </div>
+                <div>
+                    <h1 className="font-semibold text-neutral-900 dark:text-neutral-100">Everyday Health</h1>
+                    <p className="text-xs text-neutral-500">Subdued Companion</p>
+                </div>
+            </header>
+
+            {/* Messages */}
+            <ScrollArea className="flex-1 p-4">
+                <div className="space-y-4 pb-4">
+                    {messages.length === 0 && (
+                        <div className="py-10 text-center text-neutral-500">
+                            <p>Tell me anything about your day.</p>
+                            <p className="text-xs mt-2 text-neutral-400">Sleep, pain, energy, or symptoms.</p>
+                        </div>
+                    )}
+
+                    {messages.map(m => (
+                        <div
+                            key={m.id}
+                            className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                        >
+                            <div
+                                className={`max-w-[85%] rounded-2xl px-4 py-2 text-sm ${m.role === 'user'
+                                        ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 rounded-br-none'
+                                        : 'bg-white border shadow-sm text-neutral-800 dark:bg-neutral-900 dark:border-neutral-800 dark:text-neutral-200 rounded-bl-none'
+                                    }`}
+                            >
+                                {m.content}
+                            </div>
+                        </div>
+                    ))}
+
+                    {status === 'submitted' || status === 'streaming' ? (
+                        <div className="flex justify-start">
+                            <div className="bg-white border shadow-sm px-4 py-2 rounded-2xl rounded-bl-none text-sm text-neutral-400 italic">
+                                ...
+                            </div>
+                        </div>
+                    ) : null}
+                </div>
+            </ScrollArea>
+
+            {/* Input */}
+            <div className="p-4 bg-white dark:bg-neutral-900 border-t">
+                <form onSubmit={handleSubmit} className="flex gap-2">
+                    <Input
+                        value={input}
+                        onChange={handleInputChange}
+                        placeholder="How are you feeling?"
+                        className="rounded-full bg-neutral-100 border-transparent focus:bg-white focus:border-neutral-300 transition-all"
+                    />
+                    <Button
+                        type="submit"
+                        size="icon"
+                        className="rounded-full shrink-0 bg-neutral-900 hover:bg-neutral-800"
+                        disabled={status === 'streaming' || !input.trim()}
+                    >
+                        <Send className="w-4 h-4" />
+                    </Button>
+                </form>
+            </div>
+        </div>
+    );
+}
