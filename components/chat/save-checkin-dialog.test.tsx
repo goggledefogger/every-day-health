@@ -97,7 +97,7 @@ describe('SaveCheckIn', () => {
 
         // Verify save action called
         await waitFor(() => {
-            expect(entryActions.saveCheckIn).toHaveBeenCalledWith(mockData)
+            expect(entryActions.saveCheckIn).toHaveBeenCalledWith(mockData, undefined, "")
             expect(mockOnSave).toHaveBeenCalled()
         })
     })

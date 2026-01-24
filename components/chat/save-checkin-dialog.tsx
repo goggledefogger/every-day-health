@@ -127,44 +127,58 @@ export default function SaveCheckIn({ messages, onSave }: SaveCheckInProps) {
                                 </div>
                             )}
 
-                        </div>
+                            {/* Treatments */}
+                            {data.treatments.length > 0 && (
+                                <div className="space-y-2">
+                                    <Label className="text-xs text-neutral-500 uppercase tracking-wide">Treatments</Label>
+                                    <div className="space-y-2">
+                                        {data.treatments.map((tx, i) => (
+                                            <div key={i} className="flex items-center justify-between p-2 border rounded-md">
+                                                <div className="text-sm">
+                                                    <span className="font-medium">{tx.name}</span>
+                                                    {tx.response && <span className="ml-2 text-neutral-500 text-xs">({tx.response})</span>}
+                                                </div>
+                                                <Badge variant="outline" className="capitalize">{tx.type}</Badge>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
                             )}
 
-                {/* Episode / Case Selection */}
-                <div className="space-y-3 pt-2 border-t border-emerald-500/10">
-                    <Label className="text-xs text-neutral-500 uppercase tracking-wide flex items-center gap-2">
-                        Health Episode / Case
-                        {data.episode_suggestion?.type === 'new' && (
-                            <Badge variant="outline" className="text-[9px] bg-emerald-50 text-emerald-700 border-emerald-200">AI Suggested</Badge>
-                        )}
-                    </Label>
-                    <div className="space-y-1.5">
-                        <Input
-                            placeholder="e.g. Back Pain Flare, Flu Recovery"
-                            value={episodeName}
-                            onChange={(e) => setEpisodeName(e.target.value)}
-                            className="bg-neutral-50 border-neutral-200"
-                        />
-                        {data.episode_suggestion?.reason && (
-                            <p className="text-[10px] text-neutral-400 italic px-1">
-                                "{data.episode_suggestion.reason}"
-                            </p>
-                        )}
-                    </div>
-                </div>
-            </div>
+                            {/* Episode / Case Selection */}
+                            <div className="space-y-3 pt-4 border-t border-emerald-500/10">
+                                <Label className="text-xs text-neutral-500 uppercase tracking-wide flex items-center gap-2">
+                                    Health Episode / Case
+                                    {data.episode_suggestion?.type === 'new' && (
+                                        <Badge variant="outline" className="text-[9px] bg-emerald-50 text-emerald-700 border-emerald-200">AI Suggested</Badge>
+                                    )}
+                                </Label>
+                                <div className="space-y-1.5">
+                                    <Input
+                                        placeholder="e.g. Back Pain Flare, Flu Recovery"
+                                        value={episodeName}
+                                        onChange={(e) => setEpisodeName(e.target.value)}
+                                        className="bg-neutral-50 border-neutral-200"
+                                    />
+                                    {data.episode_suggestion?.reason && (
+                                        <p className="text-[10px] text-neutral-400 italic px-1">
+                                            "{data.episode_suggestion.reason}"
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
                     )}
 
-            <DialogFooter>
-                {step === 'confirming' && (
-                    <Button onClick={handleConfirm} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white">
-                        <CheckCircle className="w-4 h-4 mr-2" />
-                        Save to Log
-                    </Button>
-                )}
-            </DialogFooter>
-        </DialogContent >
+                    <DialogFooter>
+                        {step === 'confirming' && (
+                            <Button onClick={handleConfirm} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white">
+                                <CheckCircle className="w-4 h-4 mr-2" />
+                                Save to Log
+                            </Button>
+                        )}
+                    </DialogFooter>
+                </DialogContent >
             </Dialog >
         </>
     );
