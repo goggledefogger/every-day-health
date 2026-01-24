@@ -1,30 +1,35 @@
 ---
-title: Concept vs Name Testing Strategy
-category: testing-best-practices
+title: Concept vs Name Testing Pattern
+category: test-failures
 ---
 
-# Concept vs Name Testing Strategy
+# Concept vs Name Testing Pattern
 
-## Philosophy
-When writing UI tests, avoid binding tests to specific text labels (the "Name") that are likely to change during design polish. Instead, bind tests to the underlying "Concept" or "Function" using stable selectors.
+## Symptom
+Tests breaking frequently during design polish or copy updates (e.g., renaming "Vitality" to "Energy"), even though the underlying functionality remains identical.
 
-## Why?
-- **Design Agility**: We can rename "Vitality" back to "Energy" or "Health Trends" to "Longitudinal Insights" without breaking a single test.
-- **Localization**: Tests pass across different languages if they rely on machine-readable IDs.
-- **Clarity**: `getByTestId('stat-value-sleep')` clearly communicates *what* is being tested.
+## Root Cause
+Tests were bound to specific UI labels using `screen.getByText(/Some Label/i)`. This couples the test suite to the visual layer rather than the semantic "Concept" of the component.
 
-## Best Practices
-1. **Use `data-testid`**: Attach unique, descriptive IDs to key functional elements.
-2. **Prioritize Roles**: If an element has a semantic ARIA role (e.g., `role="alert"`), use that first.
-3. **Regex for Text**: If you must use text, use case-insensitive regex (e.g., `/Save/i`) to allow minor case changes.
+## Solution
+Transition to **Concept-based selectors** using `data-testid`.
 
-## Examples
-**Fragile (Label-based):**
-```typescript
-expect(screen.getByText("Health Trends")).toBeDefined();
-```
+1. **Tag the Concept**: Add a stable ID to the important element.
+   ```tsx
+   // Before
+   <h2 className="...">Longitudinal Trends</h2>
+   
+   // After (Concept-based)
+   <h2 className="..." data-testid="trends-chart-title">Longitudinal Trends</h2>
+   ```
 
-**Resilient (Concept-based):**
-```typescript
-expect(screen.getByTestId("trends-chart-title")).toBeDefined();
-```
+2. **Select the Concept**: Update tests to use `getByTestId`.
+   ```typescript
+   // Resilient to renaming
+   expect(screen.getByTestId('trends-chart-title')).toBeDefined();
+   ```
+
+## Benefits
+- **Design Agility**: Change copy/labels without breaking CI.
+- **Improved Intent**: The code clearly documents *what* is critical for testing.
+- **Scalability**: Works with internationalization (i18n) since IDs remain constant across languages.
