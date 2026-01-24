@@ -24,5 +24,5 @@ export async function POST(req: Request) {
     For now, just converse normally.`,
     });
 
-    return result.toDataStreamResponse();
+    return result.toTextStreamResponse();
 }
