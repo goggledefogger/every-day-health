@@ -21,7 +21,6 @@ export interface DashboardData {
 
 export async function getDashboardData(days = 7): Promise<DashboardData> {
     const supabase = await createClient();
-    console.log("SERVER: getDashboardData starting. GOOGLE_KEY exists:", !!process.env.GOOGLE_GENERATIVE_AI_API_KEY);
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) throw new Error('Unauthorized');
