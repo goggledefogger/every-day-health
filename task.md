@@ -5,7 +5,7 @@
     - [x] Create Database Schema (Supabase)
     - [x] Configure Authentication
     - [x] Create Basic Layout (Shell, Navigation)
-- [ ] Phase 2: Core Check-in Flow
+- [x] Phase 2: Core Check-in Flow
     - [x] Implement Chat Interface
     - [x] Build Scribe Agent (Extraction Logic)
     - [x] Implement Save/Confirm UI

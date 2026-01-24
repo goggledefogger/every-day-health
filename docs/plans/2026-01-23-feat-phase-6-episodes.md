@@ -43,6 +43,6 @@ export const ExtractionSchema = z.object({
 - **Save Check-in**: Allow users to select an existing episode or "Start New Case" when saving.
 
 ## Verification Plan
-1. **Migration**: Run the SQL and verify table creation via MCP.
-2. **Scribe Test**: Verify that mentioning "recovery from my knee surgery" triggers an episode suggestion.
-3. **Save Test**: Create a log and verify it links to a created episode in the DB.
+- [x] Migration: Run the SQL and verify table creation via MCP.
+- [x] Scribe Test: Verify AI suggests episodes correctly.
+- [x] Save Test: Verify entries link to episodes in DB.
