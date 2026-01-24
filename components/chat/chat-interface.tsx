@@ -4,12 +4,14 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useChat } from '@ai-sdk/react';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Send, Activity } from 'lucide-react';
 
 import SaveCheckIn from './save-checkin-dialog';
+import VoiceInput from './voice-input';
 
 export default function ChatInterface() {
     const [messages, setMessages] = useState<any[]>([]);
@@ -61,7 +63,7 @@ export default function ChatInterface() {
         } catch (error) {
             console.error(error);
             setStatus('error');
-            alert("Failed to send message.");
+            toast.error("Failed to send message. Please try again.");
         }
     };
 
@@ -131,6 +133,7 @@ export default function ChatInterface() {
             {/* Input */}
             <div className="p-4 bg-white dark:bg-neutral-900 border-t">
                 <form onSubmit={handleSubmit} className="flex gap-2" aria-label="chat-form">
+                    <VoiceInput onTranscript={(text: string) => setInput(prev => prev + (prev && !prev.endsWith(' ') ? ' ' : '') + text)} />
                     <Input
                         value={input}
                         onChange={handleInputChange}
@@ -141,7 +144,7 @@ export default function ChatInterface() {
                         type="submit"
                         size="icon"
                         className="rounded-full shrink-0 bg-neutral-900 hover:bg-neutral-800"
-                        disabled={status === 'streaming' || !input?.trim()}
+                        disabled={status === 'submitted' || status === 'streaming' || !input?.trim()}
                     >
                         <Send className="w-4 h-4" />
                     </Button>
