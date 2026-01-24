@@ -13,17 +13,28 @@ import SaveCheckIn from './save-checkin-dialog';
 import VoiceInput from './voice-input';
 import { signOut } from '@/app/actions/auth';
 import { LogOut } from 'lucide-react';
+import { checkKeywords, type SafetySignal } from '@/lib/safety-utils';
+import SafetyTriage from './safety-triage';
 
 export default function ChatInterface() {
     const [messages, setMessages] = useState<any[]>([]);
     const [input, setInput] = useState('');
     const [status, setStatus] = useState<'ready' | 'submitted' | 'streaming' | 'error'>('ready');
+    const [safetySignal, setSafetySignal] = useState<SafetySignal | null>(null);
 
     const handleInputChange = (e: any) => setInput(e.target.value);
 
     const handleSubmit = async (e: any) => {
         e.preventDefault();
         if (!input.trim()) return;
+
+        // Perform Safety Check
+        const signal = checkKeywords(input);
+        if (signal.level === 'high') {
+            setSafetySignal(signal);
+            // We don't return early because we still want to log the user's message 
+            // but the UI will pivot to the Triage mode.
+        }
 
         const userMessage = { id: Date.now().toString(), role: 'user', content: input };
         setMessages(prev => [...prev, userMessage]);
@@ -135,29 +146,43 @@ export default function ChatInterface() {
                             </div>
                         </div>
                     ) : null}
+
+                    {safetySignal && (
+                        <div className="pt-4 px-2">
+                            <SafetyTriage category={safetySignal.category} />
+                        </div>
+                    )}
                 </div>
             </ScrollArea>
 
             {/* Input */}
             <div className="p-4 bg-white dark:bg-neutral-900 border-t">
-                <form onSubmit={handleSubmit} className="flex gap-2" aria-label="chat-form">
-                    <VoiceInput onTranscript={(text: string) => setInput(prev => prev + (prev && !prev.endsWith(' ') ? ' ' : '') + text)} />
-                    <Input
-                        value={input}
-                        onChange={handleInputChange}
-                        placeholder="How are you feeling?"
-                        className="rounded-full bg-neutral-100 border-transparent focus:bg-white focus:border-neutral-300 transition-all"
-                    />
-                    <Button
-                        type="submit"
-                        size="icon"
-                        className="rounded-full shrink-0 bg-neutral-900 hover:bg-neutral-800"
-                        disabled={status === 'submitted' || status === 'streaming' || !input?.trim()}
-                        aria-label="Send message"
-                    >
-                        <Send className="w-4 h-4" />
-                    </Button>
-                </form>
+                {safetySignal ? (
+                    <div className="text-center py-2">
+                        <Button variant="link" className="text-neutral-500 text-xs" onClick={() => window.location.reload()}>
+                            Clear and return to normal chat
+                        </Button>
+                    </div>
+                ) : (
+                    <form onSubmit={handleSubmit} className="flex gap-2" aria-label="chat-form">
+                        <VoiceInput onTranscript={(text: string) => setInput(prev => prev + (prev && !prev.endsWith(' ') ? ' ' : '') + text)} />
+                        <Input
+                            value={input}
+                            onChange={handleInputChange}
+                            placeholder="How are you feeling?"
+                            className="rounded-full bg-neutral-100 border-transparent focus:bg-white focus:border-neutral-300 transition-all"
+                        />
+                        <Button
+                            type="submit"
+                            size="icon"
+                            className="rounded-full shrink-0 bg-neutral-900 hover:bg-neutral-800"
+                            disabled={status === 'submitted' || status === 'streaming' || !input?.trim()}
+                            aria-label="Send message"
+                        >
+                            <Send className="w-4 h-4" />
+                        </Button>
+                    </form>
+                )}
             </div>
         </div>
     );

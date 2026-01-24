@@ -24,6 +24,6 @@
     - [x] Implement Voice-to-Text (`hooks/use-speech-recognition.ts`)
     - [x] Add Mic Button to ChatInterface
 - [ ] Phase 5: Polish
-    - [ ] Safety Triggers
+    - [/] Safety Triggers
     - [ ] Design Polish
     - [x] Replace Alerts with Toasts (UX)
