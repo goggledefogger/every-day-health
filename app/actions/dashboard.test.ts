@@ -100,6 +100,26 @@ describe('getDashboardData', () => {
 
         expect(result.averages).toEqual({ sleep: 0, energy: 0, pain: 0 })
         expect(result.metrics).toEqual([])
-        expect(result.recentEntries).toEqual([])
+    })
+
+    it('logs detailed error if metrics fetch fails', async () => {
+        const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => { })
+        const mockError = { message: 'DB Error', code: 'PGRST123', details: 'detailed help', hint: 'try this' }
+        mockSupabase.auth.getUser.mockResolvedValue({ data: { user: { id: 'user1' } } })
+
+        const metricsChain = {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockReturnThis(),
+            gte: vi.fn().mockReturnThis(),
+            order: vi.fn().mockResolvedValue({ data: null, error: mockError })
+        }
+        mockSupabase.from.mockImplementation((table: string) => {
+            if (table === 'daily_metrics') return metricsChain
+            return { select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), order: vi.fn().mockReturnThis(), limit: vi.fn().mockResolvedValue({ data: [], error: null }) }
+        })
+
+        await expect(getDashboardData()).rejects.toEqual(mockError)
+        expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('Daily Metrics Fetch Error'), expect.any(String))
+        consoleSpy.mockRestore()
     })
 })

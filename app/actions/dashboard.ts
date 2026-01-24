@@ -41,12 +41,7 @@ export async function getDashboardData(days = 7): Promise<DashboardData> {
         .order('date', { ascending: true });
 
     if (metricsError) {
-        console.error('SERVER: Daily Metrics Fetch Error:', {
-            message: metricsError.message,
-            details: metricsError.details,
-            hint: metricsError.hint,
-            code: metricsError.code
-        });
+        console.error('SERVER: Daily Metrics Fetch Error:', JSON.stringify(metricsError, null, 2));
         throw metricsError;
     }
 
@@ -70,16 +65,24 @@ export async function getDashboardData(days = 7): Promise<DashboardData> {
 
     const metrics = Array.isArray(metricsData) ? metricsData.map(m => {
         if (!m || !m.date) return null;
-        if (m.sleep_quality) { totalSleep += m.sleep_quality; countSleep++; }
-        if (m.overall_pain) { totalPain += m.overall_pain; countPain++; }
-        if (m.energy_level) { totalEnergy += m.energy_level; countEnergy++; }
+        try {
+            const dateObj = new Date(m.date);
+            if (isNaN(dateObj.getTime())) return null;
 
-        return {
-            date: format(new Date(m.date), 'MMM dd'), // Format for chart x-axis
-            sleep_quality: m.sleep_quality,
-            energy_level: m.energy_level,
-            overall_pain: m.overall_pain
-        };
+            if (m.sleep_quality) { totalSleep += m.sleep_quality; countSleep++; }
+            if (m.overall_pain) { totalPain += m.overall_pain; countPain++; }
+            if (m.energy_level) { totalEnergy += m.energy_level; countEnergy++; }
+
+            return {
+                date: format(dateObj, 'MMM dd'),
+                sleep_quality: m.sleep_quality,
+                energy_level: m.energy_level,
+                overall_pain: m.overall_pain
+            };
+        } catch (e) {
+            console.error("SERVER: Error formatting metric row:", e);
+            return null;
+        }
     }).filter(Boolean) as any[] : [];
 
     const averages = {
