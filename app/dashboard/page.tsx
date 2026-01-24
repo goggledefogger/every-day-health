@@ -24,14 +24,16 @@ export default async function DashboardPage() {
     }
 
     return (
-        <div className="flex flex-col min-h-screen bg-neutral-50 dark:bg-neutral-950 max-w-md mx-auto border-x">
-            <header className="px-6 py-4 border-b bg-white dark:bg-neutral-900 sticky top-0 z-10 flex items-center">
-                <Link href="/" className="mr-4 p-2 -ml-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-500">
-                    <ArrowLeft className="w-5 h-5" />
-                </Link>
-                <div>
-                    <h1 className="text-xl font-semibold">Health Dashboard</h1>
-                    <p className="text-sm text-neutral-500">Last 7 Days</p>
+        <div className="flex flex-col min-h-screen sub-gradient dark:sub-gradient-dark max-w-md mx-auto border-x shadow-2xl ring-1 ring-black/5 dark:ring-white/5 transition-all duration-500">
+            <header className="px-6 py-4 border-b glass dark:glass-dark sticky top-0 z-20 backdrop-blur-md flex items-center justify-between transition-all">
+                <div className="flex items-center">
+                    <Link href="/" className="mr-4 p-2 -ml-2 rounded-2xl hover:bg-emerald-500/10 dark:hover:bg-emerald-400/10 text-emerald-600 dark:text-emerald-400 transition-colors">
+                        <ArrowLeft className="w-5 h-5" />
+                    </Link>
+                    <div>
+                        <h1 className="text-xl font-bold tracking-tight">Health Dashboard</h1>
+                        <p className="text-[10px] uppercase font-bold tracking-widest text-neutral-500">Analytics • Last 7 Days</p>
+                    </div>
                 </div>
             </header>
 

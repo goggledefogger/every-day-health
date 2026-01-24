@@ -22,70 +22,82 @@ export default function HealthTrendsChart({ data }: HealthTrendsChartProps) {
     }
 
     return (
-        <Card>
-            <CardHeader>
-                <CardTitle>Health Trends</CardTitle>
+        <Card className="glass dark:glass-dark border-neutral-500/10 overflow-hidden">
+            <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-bold uppercase tracking-widest text-neutral-500">Longitudinal Trends</CardTitle>
             </CardHeader>
             <CardContent>
-                <div className="h-[300px] w-full">
+                <div className="h-[280px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
                         <LineChart
                             data={data}
                             margin={{
                                 top: 5,
                                 right: 10,
-                                left: -20,
+                                left: -25,
                                 bottom: 5,
                             }}
                         >
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E5E5" />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.1} />
                             <XAxis
                                 dataKey="date"
-                                tick={{ fontSize: 12, fill: '#737373' }}
+                                tick={{ fontSize: 10, fill: '#888', fontWeight: 600 }}
                                 tickLine={false}
                                 axisLine={false}
+                                dy={10}
                             />
                             <YAxis
                                 domain={[0, 5]}
                                 ticks={[1, 2, 3, 4, 5]}
-                                tick={{ fontSize: 12, fill: '#737373' }}
+                                tick={{ fontSize: 10, fill: '#888', fontWeight: 600 }}
                                 tickLine={false}
                                 axisLine={false}
+                                dx={-5}
                             />
                             <Tooltip
-                                contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                                labelStyle={{ fontWeight: 600, color: '#171717', marginBottom: '4px' }}
+                                contentStyle={{
+                                    borderRadius: '16px',
+                                    border: 'none',
+                                    boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)',
+                                    background: 'rgba(255, 255, 255, 0.9)',
+                                    backdropFilter: 'blur(8px)',
+                                    padding: '12px'
+                                }}
+                                itemStyle={{ fontSize: '12px', fontWeight: 600, padding: '2px 0' }}
                             />
-                            <Legend wrapperStyle={{ paddingTop: '10px' }} />
+                            <Legend
+                                iconType="circle"
+                                wrapperStyle={{ paddingTop: '25px', fontSize: '10px', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em' }}
+                            />
 
                             <Line
                                 type="monotone"
                                 dataKey="sleep_quality"
                                 name="Sleep"
-                                stroke="#3B82F6" // Blue
-                                strokeWidth={2}
-                                dot={{ r: 4, fill: '#3B82F6' }}
-                                activeDot={{ r: 6 }}
+                                stroke="#10b981" // Emerald
+                                strokeWidth={4}
+                                dot={false}
+                                activeDot={{ r: 6, strokeWidth: 0 }}
                                 connectNulls
                             />
                             <Line
                                 type="monotone"
                                 dataKey="energy_level"
                                 name="Energy"
-                                stroke="#F59E0B" // Amber
-                                strokeWidth={2}
-                                dot={{ r: 4, fill: '#F59E0B' }}
-                                activeDot={{ r: 6 }}
+                                stroke="#6366f1" // Indigo
+                                strokeWidth={4}
+                                dot={false}
+                                activeDot={{ r: 6, strokeWidth: 0 }}
                                 connectNulls
                             />
                             <Line
                                 type="monotone"
                                 dataKey="overall_pain"
                                 name="Pain"
-                                stroke="#EF4444" // Red
-                                strokeWidth={2}
-                                dot={{ r: 4, fill: '#EF4444' }}
-                                activeDot={{ r: 6 }}
+                                stroke="#ef4444" // Red
+                                strokeWidth={4}
+                                dot={false}
+                                activeDot={{ r: 6, strokeWidth: 0 }}
                                 connectNulls
                             />
                         </LineChart>
@@ -93,5 +105,7 @@ export default function HealthTrendsChart({ data }: HealthTrendsChartProps) {
                 </div>
             </CardContent>
         </Card>
+    );
+}
     );
 }

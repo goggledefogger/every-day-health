@@ -84,17 +84,17 @@ export default function ChatInterface() {
     };
 
     return (
-        <div className="flex flex-col h-screen max-w-md mx-auto bg-neutral-50 dark:bg-neutral-950">
+        <div className="flex flex-col h-screen max-w-md mx-auto sub-gradient dark:sub-gradient-dark shadow-2xl ring-1 ring-black/5 dark:ring-white/5 transition-all duration-500">
             {/* Header */}
-            <header className="flex items-center justify-between p-4 border-b bg-white dark:bg-neutral-900 z-10">
+            <header className="flex items-center justify-between p-4 border-b gap-3 glass dark:glass-dark sticky top-0 z-20 backdrop-blur-md">
                 <div className="flex items-center">
-                    <div className="p-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-full mr-3">
-                        <Activity className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                    <div className="p-2.5 bg-emerald-500/10 dark:bg-emerald-400/10 rounded-2xl mr-3 shadow-inner ring-1 ring-emerald-500/20">
+                        <Activity className="w-5 h-5 text-emerald-600 dark:text-emerald-400 animate-pulse" />
                     </div>
                     <div>
-                        <h1 className="font-semibold text-neutral-900 dark:text-neutral-100">Everyday Health</h1>
-                        <Link href="/dashboard" className="text-xs text-neutral-500 hover:text-emerald-600 hover:underline">
-                            View Dashboard &rarr;
+                        <h1 className="font-bold text-neutral-900 dark:text-neutral-100 tracking-tight">Everyday Health</h1>
+                        <Link href="/dashboard" className="text-[10px] uppercase font-bold tracking-widest text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 hover:underline transition-colors flex items-center gap-1">
+                            Insights <span className="text-[14px]">&rarr;</span>
                         </Link>
                     </div>
                 </div>
@@ -126,12 +126,12 @@ export default function ChatInterface() {
                     {messages.map((m: any) => (
                         <div
                             key={m.id}
-                            className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                            className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'} animate-in fade-in slide-in-from-bottom-2 duration-300`}
                         >
                             <div
-                                className={`max-w-[85%] rounded-2xl px-4 py-2 text-sm ${m.role === 'user'
-                                    ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 rounded-br-none'
-                                    : 'bg-white border shadow-sm text-neutral-800 dark:bg-neutral-900 dark:border-neutral-800 dark:text-neutral-200 rounded-bl-none'
+                                className={`max-w-[85%] rounded-3xl px-5 py-3 text-[14px] leading-relaxed shadow-sm ring-1 ${m.role === 'user'
+                                    ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 rounded-br-none ring-black/5'
+                                    : 'bg-white/80 dark:bg-neutral-900/80 backdrop-blur-sm border-transparent text-neutral-800 dark:text-neutral-200 rounded-bl-none ring-black/5 dark:ring-white/10'
                                     }`}
                             >
                                 {m.content}
@@ -140,15 +140,19 @@ export default function ChatInterface() {
                     ))}
 
                     {status === 'submitted' || status === 'streaming' ? (
-                        <div className="flex justify-start">
-                            <div className="bg-white border shadow-sm px-4 py-2 rounded-2xl rounded-bl-none text-sm text-neutral-400 italic">
-                                ...
+                        <div className="flex justify-start animate-pulse">
+                            <div className="bg-white/50 border-none shadow-none px-4 py-2 rounded-2xl rounded-bl-none text-sm text-neutral-400">
+                                <div className="flex gap-1.5 pt-1">
+                                    <div className="w-1.5 h-1.5 bg-neutral-300 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                                    <div className="w-1.5 h-1.5 bg-neutral-300 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                                    <div className="w-1.5 h-1.5 bg-neutral-300 rounded-full animate-bounce"></div>
+                                </div>
                             </div>
                         </div>
                     ) : null}
 
                     {safetySignal && (
-                        <div className="pt-4 px-2">
+                        <div className="pt-4 px-1">
                             <SafetyTriage category={safetySignal.category} />
                         </div>
                     )}
@@ -156,30 +160,30 @@ export default function ChatInterface() {
             </ScrollArea>
 
             {/* Input */}
-            <div className="p-4 bg-white dark:bg-neutral-900 border-t">
+            <div className="p-4 glass dark:glass-dark border-t backdrop-blur-xl">
                 {safetySignal ? (
                     <div className="text-center py-2">
-                        <Button variant="link" className="text-neutral-500 text-xs" onClick={() => window.location.reload()}>
+                        <Button variant="link" className="text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider" onClick={() => window.location.reload()}>
                             Clear and return to normal chat
                         </Button>
                     </div>
                 ) : (
-                    <form onSubmit={handleSubmit} className="flex gap-2" aria-label="chat-form">
+                    <form onSubmit={handleSubmit} className="flex gap-2 items-center" aria-label="chat-form">
                         <VoiceInput onTranscript={(text: string) => setInput(prev => prev + (prev && !prev.endsWith(' ') ? ' ' : '') + text)} />
                         <Input
                             value={input}
                             onChange={handleInputChange}
                             placeholder="How are you feeling?"
-                            className="rounded-full bg-neutral-100 border-transparent focus:bg-white focus:border-neutral-300 transition-all"
+                            className="rounded-2xl bg-neutral-100/50 border-transparent focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all h-11"
                         />
                         <Button
                             type="submit"
                             size="icon"
-                            className="rounded-full shrink-0 bg-neutral-900 hover:bg-neutral-800"
+                            className="rounded-2xl shrink-0 bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-500/20 w-11 h-11 transition-all hover:scale-105 active:scale-95"
                             disabled={status === 'submitted' || status === 'streaming' || !input?.trim()}
                             aria-label="Send message"
                         >
-                            <Send className="w-4 h-4" />
+                            <Send className="w-4 h-4 text-white" />
                         </Button>
                     </form>
                 )}

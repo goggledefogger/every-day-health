@@ -13,45 +13,45 @@ export default function StatCards({ averages }: StatCardsProps) {
     return (
         <div className="grid grid-cols-2 gap-4">
             {/* Sleep Card */}
-            <Card className="bg-blue-50/50 border-blue-100 dark:bg-blue-950/20 dark:border-blue-900">
+            <Card className="glass dark:glass-dark border-emerald-500/10 hover:border-emerald-500/30 transition-all duration-300 group">
                 <CardContent className="p-4 flex flex-col justify-between h-full space-y-2">
-                    <div className="flex items-center text-blue-600 dark:text-blue-400">
+                    <div className="flex items-center text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform duration-300 origin-left">
                         <Moon className="w-4 h-4 mr-2" />
-                        <span className="text-xs font-medium uppercase tracking-wider">Sleep</span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest opacity-70">Sleep</span>
                     </div>
                     <div>
-                        <span className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">{averages.sleep}</span>
-                        <span className="text-sm text-neutral-500 ml-1">/5</span>
+                        <span className="text-3xl font-black text-neutral-900 dark:text-neutral-50 tracking-tight">{averages.sleep}</span>
+                        <span className="text-xs text-neutral-400 ml-1 font-bold">/ 5</span>
                     </div>
                 </CardContent>
             </Card>
 
-            {/* Pain Card - Inverted colors for semantic meaning (High pain = Red) */}
-            <Card className="bg-red-50/50 border-red-100 dark:bg-red-950/20 dark:border-red-900">
+            {/* Pain Card */}
+            <Card className="glass dark:glass-dark border-red-500/10 hover:border-red-500/30 transition-all duration-300 group">
                 <CardContent className="p-4 flex flex-col justify-between h-full space-y-2">
-                    <div className="flex items-center text-red-600 dark:text-red-400">
+                    <div className="flex items-center text-red-600 dark:text-red-400 group-hover:scale-105 transition-transform duration-300 origin-left">
                         <Activity className="w-4 h-4 mr-2" />
-                        <span className="text-xs font-medium uppercase tracking-wider">Pain</span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest opacity-70">Pain</span>
                     </div>
                     <div>
-                        <span className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">{averages.pain}</span>
-                        <span className="text-sm text-neutral-500 ml-1">/5</span>
+                        <span className="text-3xl font-black text-neutral-900 dark:text-neutral-50 tracking-tight">{averages.pain}</span>
+                        <span className="text-xs text-neutral-400 ml-1 font-bold">/ 5</span>
                     </div>
                 </CardContent>
             </Card>
 
-            {/* Energy Card (Optional or full width if needed, but grid-cols-2 fits well) */}
-            {/* Note: If we had a 3rd card we might need grid-cols-3 or a different layout. 
-           For MVP, sticking to 2 main stats or adding a 3rd. Let's add Energy. */}
-            <Card className="bg-amber-50/50 border-amber-100 dark:bg-amber-950/20 dark:border-amber-900 col-span-2">
+            {/* Energy Card */}
+            <Card className="glass dark:glass-dark col-span-2 border-emerald-500/10 hover:border-emerald-500/30 transition-all duration-300 group">
                 <CardContent className="p-4 flex items-center justify-between">
-                    <div className="flex items-center text-amber-600 dark:text-amber-400">
-                        <Zap className="w-4 h-4 mr-2" />
-                        <span className="text-xs font-medium uppercase tracking-wider">Avg Energy</span>
+                    <div className="flex items-center text-emerald-700 dark:text-emerald-300 group-hover:scale-105 transition-transform duration-300 origin-left">
+                        <div className="p-2 bg-emerald-500/10 rounded-xl mr-3">
+                            <Zap className="w-5 h-5" />
+                        </div>
+                        <span className="text-[10px] font-bold uppercase tracking-widest opacity-70">Avg Vitality</span>
                     </div>
                     <div>
-                        <span className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">{averages.energy}</span>
-                        <span className="text-sm text-neutral-500 ml-1">/5</span>
+                        <span className="text-3xl font-black text-neutral-900 dark:text-neutral-50 tracking-tight">{averages.energy}</span>
+                        <span className="text-xs text-neutral-400 ml-1 font-bold">/ 5</span>
                     </div>
                 </CardContent>
             </Card>
