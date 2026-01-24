@@ -153,6 +153,7 @@ export default function ChatInterface() {
                         size="icon"
                         className="rounded-full shrink-0 bg-neutral-900 hover:bg-neutral-800"
                         disabled={status === 'submitted' || status === 'streaming' || !input?.trim()}
+                        aria-label="Send message"
                     >
                         <Send className="w-4 h-4" />
                     </Button>

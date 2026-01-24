@@ -39,7 +39,7 @@ describe('ChatInterface', () => {
         const input = screen.getByPlaceholderText('How are you feeling?')
         fireEvent.change(input, { target: { value: 'Hello world' } })
 
-        const button = screen.getByRole('button')
+        const button = screen.getByRole('button', { name: /send/i })
         fireEvent.click(button)
 
         // Check input cleared
