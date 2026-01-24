@@ -41,7 +41,8 @@ export async function getDashboardData(days = 7): Promise<DashboardData> {
         .order('date', { ascending: true });
 
     if (metricsError) {
-        console.error('SERVER: Daily Metrics Fetch Error:', JSON.stringify(metricsError, null, 2));
+        console.error('SERVER: Daily Metrics Fetch Error:', metricsError.message || metricsError);
+        console.error('SERVER: Error Code:', metricsError.code);
         throw metricsError;
     }
 
