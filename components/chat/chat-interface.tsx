@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+import Link from 'next/link';
 import { useChat } from '@ai-sdk/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,7 +12,58 @@ import { Send, Activity } from 'lucide-react';
 import SaveCheckIn from './save-checkin-dialog';
 
 export default function ChatInterface() {
-    const { messages, input, handleInputChange, handleSubmit, status, setMessages } = useChat() as any;
+    const [messages, setMessages] = useState<any[]>([]);
+    const [input, setInput] = useState('');
+    const [status, setStatus] = useState<'ready' | 'submitted' | 'streaming' | 'error'>('ready');
+
+    const handleInputChange = (e: any) => setInput(e.target.value);
+
+    const handleSubmit = async (e: any) => {
+        e.preventDefault();
+        if (!input.trim()) return;
+
+        const userMessage = { id: Date.now().toString(), role: 'user', content: input };
+        setMessages(prev => [...prev, userMessage]);
+        setInput('');
+        setStatus('submitted');
+
+        try {
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: [...messages, userMessage] }),
+            });
+
+            if (!response.body) throw new Error('No response body');
+
+            setStatus('streaming');
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+
+            let assistantMessage = { id: (Date.now() + 1).toString(), role: 'assistant', content: '' };
+            setMessages(prev => [...prev, assistantMessage]);
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                const text = decoder.decode(value, { stream: true });
+                assistantMessage.content += text;
+
+                // Update the last message
+                setMessages(prev => {
+                    const newMessages = [...prev];
+                    newMessages[newMessages.length - 1] = { ...assistantMessage };
+                    return newMessages;
+                });
+            }
+            setStatus('ready');
+        } catch (error) {
+            console.error(error);
+            setStatus('error');
+            alert("Failed to send message.");
+        }
+    };
 
     const handleSaveComplete = () => {
         setMessages([]); // Clear chat after save
@@ -26,7 +79,9 @@ export default function ChatInterface() {
                     </div>
                     <div>
                         <h1 className="font-semibold text-neutral-900 dark:text-neutral-100">Everyday Health</h1>
-                        <p className="text-xs text-neutral-500">Subdued Companion</p>
+                        <Link href="/dashboard" className="text-xs text-neutral-500 hover:text-emerald-600 hover:underline">
+                            View Dashboard &rarr;
+                        </Link>
                     </div>
                 </div>
 
@@ -75,7 +130,7 @@ export default function ChatInterface() {
 
             {/* Input */}
             <div className="p-4 bg-white dark:bg-neutral-900 border-t">
-                <form onSubmit={handleSubmit} className="flex gap-2">
+                <form onSubmit={handleSubmit} className="flex gap-2" aria-label="chat-form">
                     <Input
                         value={input}
                         onChange={handleInputChange}

@@ -9,11 +9,17 @@
     - [x] Implement Chat Interface
     - [x] Build Scribe Agent (Extraction Logic)
     - [x] Implement Save/Confirm UI
-    - [/] Store Data
-- [ ] Phase 3: Dashboard
-    - [ ] Build Dashboard View
-    - [ ] Implement Charts
-    - [ ] Create Timeline Feed
+    - [x] Store Data
+    - [x] Add Automated Tests
+    - [x] Fix accessibility (aria-label)
+- [/] Phase 3: Dashboard
+    - [x] Setup: Install recharts & Create Route
+    - [x] Data Fetching: `getDashboardData` server action
+    - [x] Components: Health Trends Chart
+    - [x] Components: Stat Cards
+    - [x] Components: Recent Entries Timeline
+    - [x] Integration: Navigation & Empty States
+    - [/] Verification: Automated & Manual Tests (UI Flows)
 - [ ] Phase 4: Voice Input
     - [ ] Implement Voice-to-Text
 - [ ] Phase 5: Polish
