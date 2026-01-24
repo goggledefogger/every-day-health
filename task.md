@@ -31,8 +31,8 @@
     - [x] Create 'Episode' concept in DB (grouping entries)
     - [x] Build Clinician Export (Basic PDF/HTML)
     - [x] Implement Change Detection (e.g. "Better sleep since Monday")
-- [/] Phase 7: Lifecycle & Persona Verification
-    - [ ] Implement Contextual Scribe Memory (Carry-forward)
-    - [ ] Create Lifecycle Simulation Tests (Maintainer & Detective)
-    - [ ] Add Tone Snapshot Testing (Subdued Assistant)
-    - [ ] Implement Data Reset/Seed Utilities for QA
+- [x] Phase 7: Lifecycle & Persona Verification
+    - [x] Implement Contextual Scribe Memory (Carry-forward)
+    - [x] Create Lifecycle Simulation Tests (Maintainer & Detective)
+    - [x] Add Tone Snapshot Testing (Subdued Assistant)
+    - [x] Implement Data Reset/Seed Utilities for QA
