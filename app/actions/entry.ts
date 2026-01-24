@@ -121,6 +121,44 @@ export async function saveCheckIn(data: ExtractedData, episodeId?: string, episo
         }
     }
 
+    // 5. Insert Appointments
+    if (data.appointments && data.appointments.length > 0) {
+        const appointmentRows = data.appointments.map(a => ({
+            user_id: user.id,
+            type: a.type,
+            date: a.date.includes('-') ? a.date : new Date().toISOString(), // Fallback if it's just "tomorrow"
+            prep_instructions: a.prep_instructions || [],
+            status: 'upcoming'
+        }));
+
+        const { error: apptError } = await supabase
+            .from('appointments')
+            .insert(appointmentRows);
+
+        if (apptError) {
+            console.error('Error saving appointments:', apptError);
+        }
+    }
+
+    // 6. Insert Medication Schedules
+    if (data.medication_schedules && data.medication_schedules.length > 0) {
+        const medRows = data.medication_schedules.map(m => ({
+            user_id: user.id,
+            medication_name: m.medication_name,
+            frequency: m.frequency,
+            dosage: m.dosage,
+            is_active: true
+        }));
+
+        const { error: medError } = await supabase
+            .from('medication_schedules')
+            .insert(medRows);
+
+        if (medError) {
+            console.error('Error saving medication schedules:', medError);
+        }
+    }
+
     revalidatePath('/');
     return { success: true, entryId };
 }

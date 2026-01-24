@@ -40,6 +40,8 @@ export async function extractHealthData(conversationHistory: { role: string; con
       - If a metric is not mentioned, return null.
       - Be precise with symptom names.
       - Episode Detection: Identify if these logs relate to a specific "Health Case" or "Episode" (e.g. Flu, Recovery from surgery, Migraine week). Suggest a 'new' episode if it feels like a distinct new event.
+      - Appointments: Identify if the user mentions an upcoming medical appointment.
+      - Medication Schedules: Identify if the user describes a recurring medication plan (e.g. "I have to take this 3 times a day for a week").
       
       TONE RULES:
       - Be a "Subdued Assistant": Quiet observer, not a cheerleader. 

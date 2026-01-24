@@ -24,6 +24,18 @@ export const TreatmentEventSchema = z.object({
     response: z.enum(['better', 'worse', 'none']).nullable().describe('Perceived response'),
 });
 
+export const AppointmentSchema = z.object({
+    type: z.string().describe('e.g., MRI, General Checkup, PT'),
+    date: z.string().describe('ISO date string if mentioned, or descriptive text like "tomorrow"'),
+    prep_instructions: z.array(z.string()).optional().describe('List of prep steps if mentioned'),
+});
+
+export const MedicationScheduleSchema = z.object({
+    medication_name: z.string(),
+    frequency: z.string().describe('e.g., 3x daily, every morning'),
+    dosage: z.string().nullable(),
+});
+
 export const ExtractionSchema = z.object({
     daily_metrics: DailyMetricsSchema,
     symptoms: z.array(SymptomEventSchema),
@@ -34,6 +46,8 @@ export const ExtractionSchema = z.object({
         name: z.string().optional().describe('Suggested title for the episode/case'),
         reason: z.string().optional().describe('Why this belongs to this episode'),
     }).nullable().optional(),
+    appointments: z.array(AppointmentSchema).optional(),
+    medication_schedules: z.array(MedicationScheduleSchema).optional(),
     confidence_score: z.number().min(0).max(1).describe('Confidence in extraction'),
 });
 

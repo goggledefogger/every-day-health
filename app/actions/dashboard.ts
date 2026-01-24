@@ -17,6 +17,8 @@ export interface DashboardData {
     };
     symptoms: any[];
     treatments: any[];
+    appointments: any[];
+    medicationSchedules: any[];
 }
 
 export async function getDashboardData(days = 7): Promise<DashboardData> {
@@ -122,12 +124,28 @@ export async function getDashboardData(days = 7): Promise<DashboardData> {
         .gte('created_at', startDate)
         .order('created_at', { ascending: false });
 
+    const { data: appointments, error: apptError } = await supabase
+        .from('appointments')
+        .select('*')
+        .eq('user_id', user.id)
+        .eq('status', 'upcoming')
+        .order('date', { ascending: true });
+
+    const { data: medSchedules, error: medError } = await supabase
+        .from('medication_schedules')
+        .select('*')
+        .eq('user_id', user.id)
+        .eq('is_active', true)
+        .order('medication_name', { ascending: true });
+
     return {
         metrics,
         recentEntries: entriesData || [],
         averages,
         symptoms: symptoms || [],
         treatments: treatments || [],
+        appointments: appointments || [],
+        medicationSchedules: medSchedules || [],
         insights: {
             sleepDelta: (trends.sleep.current && trends.sleep.prev) ? Number((trends.sleep.current - trends.sleep.prev).toFixed(1)) : 0,
             energyDelta: (trends.energy.current && trends.energy.prev) ? Number((trends.energy.current - trends.energy.prev).toFixed(1)) : 0,

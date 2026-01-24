@@ -30,6 +30,12 @@ WEEKLY AVERAGES:
 SIGNIFICANT SYMPTOMS:
 ${data.symptoms.length > 0 ? data.symptoms.filter(s => s.severity >= 3).map(s => `- ${s.name} (${s.severity}/5) on ${format(new Date(s.created_at), 'MMM d')}`).join('\n') : "None reported"}
 
+ACTIVE MEDICATIONS & SCHEDULES:
+${data.medicationSchedules.length > 0 ? data.medicationSchedules.map(m => `- ${m.medication_name}: ${m.frequency || 'As needed'} (${m.dosage || 'N/A'})`).join('\n') : "None active"}
+
+UPCOMING APPOINTMENTS & PREP:
+${data.appointments.length > 0 ? data.appointments.map(a => `- ${a.type} on ${format(new Date(a.date), 'MMM d')} (Prep: ${a.prep_instructions?.join(', ') || 'N/A'})`).join('\n') : "None scheduled"}
+
 TREATMENTS LOGGED:
 ${data.treatments.length > 0 ? data.treatments.map(t => `- ${t.name} (${t.type}) logged on ${format(new Date(t.created_at), 'MMM d')}`).join('\n') : "None reported"}
 
@@ -116,9 +122,45 @@ ${data.recentEntries.slice(0, 3).map(e => `- ${format(new Date(e.created_at), 'M
                                             <span className="text-[10px] text-neutral-400">{format(new Date(t.created_at), 'MMM d')}</span>
                                         </div>
                                     ))}
-                                    {data.treatments.length === 0 && <p className="text-xs text-neutral-400 italic">No treatments logged.</p>}
+                                    {data.medicationSchedules.map((m, i) => (
+                                        <div key={`med-${i}`} className="text-xs flex justify-between items-center p-1.5 bg-emerald-50/20 dark:bg-emerald-900/10 border border-emerald-500/10 rounded-lg">
+                                            <div className="flex flex-col">
+                                                <span className="font-bold">{m.medication_name}</span>
+                                                <span className="text-[9px] opacity-70">{m.frequency}</span>
+                                            </div>
+                                            <Badge variant="outline" className="text-[8px] h-4">Schedule</Badge>
+                                        </div>
+                                    ))}
+                                    {data.treatments.length === 0 && data.medicationSchedules.length === 0 && <p className="text-xs text-neutral-400 italic">No treatments logged.</p>}
                                 </div>
                             </div>
+
+                            {/* Appointments */}
+                            {data.appointments.length > 0 && (
+                                <div className="space-y-3">
+                                    <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Upcoming Appointments</p>
+                                    <div className="space-y-2">
+                                        {data.appointments.map((appt, i) => (
+                                            <div key={i} className="p-3 bg-amber-50/20 border border-amber-500/10 rounded-2xl">
+                                                <div className="flex justify-between items-start mb-1">
+                                                    <span className="text-xs font-bold">{appt.type}</span>
+                                                    <span className="text-[9px] text-neutral-400">{format(new Date(appt.date), 'MMM d, h:mm a')}</span>
+                                                </div>
+                                                {appt.prep_instructions?.length > 0 && (
+                                                    <div className="mt-1 space-y-0.5">
+                                                        {appt.prep_instructions.map((step: string, idx: number) => (
+                                                            <div key={idx} className="text-[9px] flex items-center gap-1 opacity-70">
+                                                                <div className="w-0.5 h-0.5 rounded-full bg-neutral-400" />
+                                                                {step}
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     </ScrollArea>
 

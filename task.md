@@ -31,8 +31,9 @@
     - [x] Create 'Episode' concept in DB (grouping entries)
     - [x] Build Clinician Export (Basic PDF/HTML)
     - [x] Implement Change Detection (e.g. "Better sleep since Monday")
-- [x] Phase 7: Lifecycle & Persona Verification
-    - [x] Implement Contextual Scribe Memory (Carry-forward)
-    - [x] Create Lifecycle Simulation Tests (Maintainer & Detective)
-    - [x] Add Tone Snapshot Testing (Subdued Assistant)
-    - [x] Implement Data Reset/Seed Utilities for QA
+- [x] Phase 7: Appointment Assistant & Medication Tracking
+    - [x] Apply database migrations (appointments, med_schedules)
+    - [x] Update Scribe intent extraction (appointments, meds)
+    - [x] Build Appointment Prep UI
+    - [x] Implement Medication Schedule Dashboard Card
+    - [x] Verify Full Journey Lifecycle test suite
