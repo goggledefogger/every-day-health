@@ -1,3 +1,8 @@
+'use server';
+
+// Without 'use server', a client component importing this function bundles the
+// Google AI SDK (and the model call) into the browser, where the API key is
+// undefined and the call fails. The directive makes it a real server action.
 import { google } from '@ai-sdk/google';
 import { generateObject } from 'ai';
 import { ExtractionSchema } from '@/lib/schemas';
