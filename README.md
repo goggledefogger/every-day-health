@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Everyday Health
 
-## Getting Started
+An AI-powered conversational health companion. Instead of filling out forms, you
+talk or type naturally about your day — sleep, pain, energy, symptoms — and a
+"scribe" agent extracts that into structured metrics you can review and save.
 
-First, run the development server:
+The tone is deliberately subdued: a calm observer, not a gamified cheerleader.
+
+## Tech stack
+
+- **Framework**: Next.js 16 (App Router)
+- **AI**: Vercel AI SDK with Google Gemini 2.5 Flash
+- **Database**: Supabase (Postgres) with Row Level Security
+- **UI**: Tailwind CSS + shadcn/ui
+
+## Getting started
+
+Create a `.env.local` with:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+GOOGLE_GENERATIVE_AI_API_KEY=your-gemini-key   # server-only, never exposed to the browser
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then apply the database schema in `supabase/schema.sql` to your Supabase project
+and run the dev server:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3000.
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/api/chat/route.ts` — streaming chat endpoint (Gemini)
+- `app/actions/scribe.ts` — server action that extracts structured health data from a conversation
+- `lib/schemas.ts` — Zod schemas for the extracted data
+- `supabase/schema.sql` — tables and RLS policies for health data
+- `docs/PRD.md` — product requirements
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Status
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Early MVP. See `task.md` for the current roadmap. Persisting confirmed check-ins
+to Supabase is not yet wired up.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT — see [LICENSE](./LICENSE).

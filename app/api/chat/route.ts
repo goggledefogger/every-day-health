@@ -5,7 +5,16 @@ import { streamText } from 'ai';
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-    const { messages } = await req.json();
+    let messages;
+    try {
+        ({ messages } = await req.json());
+    } catch {
+        return new Response('Invalid JSON body', { status: 400 });
+    }
+
+    if (!Array.isArray(messages)) {
+        return new Response('`messages` must be an array', { status: 400 });
+    }
 
     const result = streamText({
         model: google('gemini-2.5-flash'), // Using 2.5 Flash as requested
